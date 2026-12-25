@@ -12,6 +12,10 @@ mkdir -p "$TOOLS" "$FILM"
 [ -x "$TOOLS/venv/bin/python" ] || python3 -m venv "$TOOLS/venv"
 # The cache keeps its old name (~/.cache/product-film) on purpose: renaming it would reinstall Chromium for every existing film folder.
 "$TOOLS/venv/bin/python" -c "import numpy, scipy" 2>/dev/null || "$TOOLS/venv/bin/pip" install -q numpy scipy
+# Narration: kokoro-onnx (https://github.com/thewh1teagle/kokoro-onnx) and its v1.0 model, used by narrate.py.
+"$TOOLS/venv/bin/python" -c "import kokoro_onnx" 2>/dev/null || "$TOOLS/venv/bin/pip" install -q kokoro-onnx
+mkdir -p "$TOOLS/kokoro"
+for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s "$TOOLS/kokoro/$f" ] || curl -sSL -o "$TOOLS/kokoro/$f" "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"; done
 if [ ! -d "$TOOLS/node_modules/playwright" ]; then (cd "$TOOLS" && npm init -y >/dev/null && npm i playwright 2>&1 | tail -1); fi
 # Chromium renders the frames. This is quick when the matching browser is already cached.
 (cd "$TOOLS" && npx playwright install chromium 2>&1 | tail -1)

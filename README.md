@@ -99,6 +99,7 @@ Banners use `setup.sh <folder> overlay` and `scripts/overlay-render.sh` instead 
 - **three.js:** r128 from cdnjs, MIT licence (`references/3d.md`).
 - **Stock footage:** Pexels clips are free for commercial use with no credit. Record each clip's source URL in the film's `brief.md` (`references/footage.md`).
 - **People's own videos:** footage from a person's own channels, or from interviews they appear in, is used only with their approval in chat, and the source of each clip is listed in the brief.
+- **Narration:** [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT) with the Kokoro voices (Apache 2.0), downloaded by `scripts/setup.sh`.
 - **Music:** every score is composed in code with `scripts/soundkit.py`, so there are no music licences to track.
 
 ## House rules
