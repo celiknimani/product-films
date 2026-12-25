@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25
+
+- Sound: `paper`, `crack`, `suck`, `climb` and `gap` in `soundkit.py`, and rules for effects in `references/music.md`: a material for each sound, one loudest moment with room around it, and repeated motion that climbs a scale.
+- Narration: `scripts/narrate.py` reads lines on the machine with Kokoro. `setup.sh` installs it and its voices.
+
 ## 2026-11-20
 
 - Renamed to `product-films`, made Celik's personal toolkit, and published. The skill lives at `~/.claude/skills/product-films`.

@@ -164,6 +164,44 @@ def thump(f=44, d=1.4, vel=1.0):
     return np.tanh(1.5 * np.sin(ph)) * np.exp(-t * (4 / d)) * vel
 
 
+# Materials, and placing them
+def paper(d=.18, vel=1.0):
+    """A sheet or card sliding in. Shorter for words, longer for whole panels."""
+    x = np.linspace(0, 1, int(d * SR))
+    s = bp(rng.normal(size=len(x)), 1200, 6000) * np.sin(np.pi * x ** .6) ** 1.5
+    return s / (np.abs(s).max() + 1e-9) * .6 * vel
+
+
+def crack(vel=1.0):
+    """Something breaks: a snap and three splinters. Layer it over thump() for a heavy object."""
+    t = tvec(.14)
+    n = rng.normal(size=len(t))
+    s = bp(n, 1400, 9000) * np.exp(-t * 90)
+    for at, g in ((.033, .5), (.067, .32), (.1, .2)):
+        i = int(at * SR)
+        s[i:] += g * bp(n, 3000, 10000)[:len(t) - i] * np.exp(-t[:len(t) - i] * 250)
+    return s / (np.abs(s).max() + 1e-9) * vel
+
+
+def suck(d=.22, vel=1.0):
+    """Air pulled in before the loudest hit. Place it so it ends exactly on the hit."""
+    return noise_swell(d, 300, 6000, .97, stereo=False) * vel
+
+
+def climb(n, root=57, scale=(0, 3, 5, 7, 10)):
+    """n frequencies going up a scale, for rows, layers, bars or counters. root is a MIDI note in the film's key."""
+    return [m2f(root + 12 * (i // len(scale)) + scale[i % len(scale)]) for i in range(n)]
+
+
+def gap(times, d=.5, back=.3):
+    """Envelope that stops the music at each time for d seconds. Multiply the music stems by it."""
+    t = np.arange(N) / SR
+    g = np.ones(N)
+    for h in times:
+        g *= np.clip(np.maximum((h - t) / .02, (t - h - d) / back), 0, 1)
+    return g[:, None]
+
+
 # Acoustic, from the astraHR score
 def piano(f, d=1.8, vel=1.0):
     t = tvec(d)
